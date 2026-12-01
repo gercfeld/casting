@@ -17,7 +17,7 @@ CONTACT_USERNAME = "@Lucius_korobochka_bot"
 DB_PATH = "applications.sqlite3"
 BAN_DAYS = 1
 
-if not TOKEN:
+if not BOT_TOKEN:
     raise ValueError("Не задан BOT_TOKEN!")
 
 
