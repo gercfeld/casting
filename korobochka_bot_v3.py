@@ -19,6 +19,8 @@ CONTACT_USERNAME = "@Lucius_korobochka_bot"
 DB_PATH = "applications.sqlite3"
 BAN_DAYS = 1
 
+if not TOKEN:
+    raise ValueError("Не задан BOT_TOKEN!")
 
 
 logging.basicConfig(format="%(asctime)s | %(levelname)s | %(name)s | %(message)s", level=logging.INFO)
