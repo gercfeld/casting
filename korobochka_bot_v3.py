@@ -11,7 +11,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKe
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, ContextTypes, filters
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-ADMIN_CHAT_ID = -1005752979670
+ADMIN_CHAT_ID = -1003654123781
 SECOND_STAGE_BOT = "@sobes_korobochka_bot"
 CONTACT_USERNAME = "@Lucius_korobochka_bot"
 DB_PATH = "applications.sqlite3"
