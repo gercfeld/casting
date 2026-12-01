@@ -10,9 +10,7 @@ from typing import Optional
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, ContextTypes, filters
 
-# ===================== НАСТРОЙКИ =====================
-# IMPORTANT: Put a freshly regenerated token into the BOT_TOKEN environment variable.
-BOT_TOKEN = os.getenv(BOT_TOKEN)
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_CHAT_ID = -1005752979670
 SECOND_STAGE_BOT = "@sobes_korobochka_bot"
 CONTACT_USERNAME = "@Lucius_korobochka_bot"
