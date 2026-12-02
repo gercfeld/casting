@@ -10,8 +10,8 @@ from typing import Optional
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, ContextTypes, filters
 
-BOT_TOKEN = "9119308807:AAGwJZC0Q8z_t-Y_qxMPLtsmjLpHod_maj0"
-ADMIN_CHAT_ID = -1005752979670
+BOT_TOKEN = os.getenv(BOT_TOKEN)
+ADMIN_CHAT_ID = -1003654123781
 
 SECOND_STAGE_BOT = "@sobes_korobochka_bot"
 CONTACT_USERNAME = "@Lucius_korobochka_bot"
