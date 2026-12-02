@@ -282,7 +282,7 @@ async def begin_form(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await q.answer()
     uid = q.from_user.id
     if not is_intake_open():
-        await q.message.reply_text("Набор сейчас закрыт. Попробуйте позже.")
+        await q.message.reply_text("Набор сейчас закрыт, попробуйте позже. Бот пришлёт уведомление, когда набор откроется.")
         return
     cooldown = get_cooldown(uid)
     if cooldown:
@@ -576,7 +576,7 @@ async def text_router(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if state == "profile":
         if text not in PROFILE_OPTIONS:
-            await msg.reply_text("Напишите один из профилей: Общение, Поддержка или Универсал.", reply_markup=profile_keyboard())
+            await msg.reply_text("Выберите один из профилей: Общение, Поддержка или Универсал.", reply_markup=profile_keyboard())
             return
         a["profile"] = text
         context.user_data["state"] = "name_tag"
@@ -615,7 +615,7 @@ async def text_router(update: Update, context: ContextTypes.DEFAULT_TYPE):
         profile = a.get("profile")
         # Common natural-language forms indicating no prior experience.
         low_text = text.lower()
-        no_exp = any(phrase in low_text for phrase in ("нет опыта", "нет опыт", "не было опыта", "без опыта", "никогда не работ", "не работал", "не работала", "первый раз"))
+        no_exp = any(phrase in low_text for phrase in ("нет опыта", "-", "нет", "нету", "нет опыт", "не было опыта", "без опыта", "никогда не работ", "не работал", "не работала", "первый раз"))
         if no_exp and profile in ("Поддержка", "Универсал"):
             await auto_reject(update, context, "В пункте 5 указано отсутствие опыта. Для профилей «Поддержка» и «Универсал» требуется опыт.", cooldown=False)
             return
