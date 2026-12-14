@@ -267,7 +267,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = ("Добро пожаловать в анкетницу бота «Коробочка спокойствия»!\n\n"
             "Чтобы стать администратором бота, вам нужно будет ответить на вопросы, которые задаст вам бот. "
             "Если вы готовы, нажмите на кнопку под сообщением.\n\n"
-            f"Возникли проблемы или вы не согласны с решением? Напишите {CONTACT_USERNAME}")
+            f"Возникли проблемы или вы не согласны с решением? Напишите {CONTACT_USERNAME}/n/n"
+            "Создано и поддерживается Codegram Team (#Люциус)")
     kb = InlineKeyboardMarkup([[InlineKeyboardButton("✅ Я готов(а)", callback_data="form_start")]])
     await update.message.reply_text(text, reply_markup=kb)
 
@@ -825,8 +826,10 @@ def main():
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("cancel", cancel))
     app.add_handler(CommandHandler("open", open_intake))
+    app.add_handler(CommandHandler("ADM_open", open_intake))
     app.add_handler(CommandHandler("close", close_intake))
-    app.add_handler(CommandHandler("send", send_command))
+    app.add_handler(CommandHandler("ADM_close", close_intake))
+    app.add_handler(CommandHandler("ADM_send", send_command))
     app.add_handler(CommandHandler("unban", unban_command))
     app.add_handler(CommandHandler("bans", bans_command))
     app.add_handler(CommandHandler("banhistory", banhistory_command))
